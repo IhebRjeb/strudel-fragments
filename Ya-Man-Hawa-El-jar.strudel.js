@@ -59,7 +59,7 @@ placer(Array.from({length: 28}, (_, index) => index + 66), groove)
 
 const partitionBatterie = mesuresBatterie.map((motif, index) => '[' + motif + ']@' + durees[index] * 2)
 batterie: s(mini(partitionBatterie.join(' ')).slow(cycles))
-  .bank('RolandTR909').gain(slider(0.65, 0, 1))
+  .bank('RolandTR909').gain(slider(0.169, 0, 1))._pianoroll()
 
 const mesuresSax = {
   5: '~@5 a3@3',
@@ -151,7 +151,11 @@ const lireMesures = (mesures, unitesParCycle, defaut = '~') => {
 }
 
 saxTenor: note(lireMesures(mesuresSax, 8))
-  .s('gm_tenor_sax').gain(slider(0.65, 0, 1)).room(0.15)
+  .s('gm_tenor_sax').gain(slider(0.548, 0, 1)).room(0.15)._scope()._pianoroll({labels:true})
+.mask("<1!61 0!100>").color('red')
+
+kawaiTenor: note(lireMesures(mesuresSax, 8))
+  .s('kawai').gain(slider(0.42, 0, 1)).room(0.15)._scope()._pianoroll({labels:true})
 
 const laOuvertJazz = '[a2,e3,a3,c#4,e4]'
 const laBarreJazz = '[a2,e3,a3,c#4,e4,a4]'
@@ -168,7 +172,7 @@ const mesuresJazz = {
 }
 
 guitareJazz: note(lireMesures(mesuresJazz, 8))
-  .s('gm_electric_guitar_jazz').clip(1).gain(slider(0.45, 0, 1))
+  .s('gm_electric_guitar_jazz').clip(1).gain(slider(0.572, 0, 1))._pianoroll()
 
 const appelLa = 'a1 a2 a1 a1 ~@4 a1@3 a1 ~@2 a1@2'
 const reponseLa = '_ a1@3 ~@12'
@@ -197,6 +201,7 @@ const mesuresBasse = {
 }
 
 basse: note(lireMesures(mesuresBasse, 16))
-  .s('gm_electric_bass_finger').gain(slider(0.7, 0, 1))
+  .s('gm_electric_bass_finger').gain(slider(0.567, 0, 1))
   .clip(lireMesures({80: '1@8 0.5@8', 82: '1@8 0.5@8', 84: '1@8 0.5@8', 86: '1@8 0.5@8'}, 16, '1'))
-  .velocity(lireMesures({84: '0.8@8 1@8', 86: '0.8@8 1@8'}, 16, '0.8'))
+  .velocity(lireMesures({84: '0.8@8 1@8', 86: '0.8@8 1@8'}, 16, '0.8'))._scope()
+
