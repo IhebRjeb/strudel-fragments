@@ -154,7 +154,7 @@ let bg_key = "e:phrygian"
 //
 // Kick
 //
-KICK:
+kick:
 // -- Kick --
 s("bd").struct(pick(kick_structures, KICK_BASS_BEAT_IX))
 .degradeBy(kick_en)
@@ -169,7 +169,7 @@ s("bd").struct(pick(kick_structures, KICK_BASS_BEAT_IX))
 //._punchcard()
 // .gain(kick_en * mouseX.range(0, 1))
 
-FLAT_KICK:
+flat_kick:
 // -- Kick --
 s("bd").struct(pick(kick_structures, KICK_BASS_BEAT_IX))
 .degradeBy(flat_kick_en)
@@ -188,7 +188,7 @@ s("bd").struct(pick(kick_structures, KICK_BASS_BEAT_IX))
 //
 //Reverse-reverb kick pattern
 //
-REVERSE_SWEEP:
+reverse_sweep:
   stack(
     // 1. A delayed, long reverb on the kick sound.
     s("~ ~ sbd ~")
@@ -208,7 +208,7 @@ REVERSE_SWEEP:
 //
 //Rumble
 //
-RUMBLE:
+rumble:
 stack(
   // -- Rumble - Low
   s("[bd!4]")
@@ -238,7 +238,7 @@ const snare_structures = [
                            "{x ~!6  x ~ ~ x ~!3 x ~}%16",
                            "{~}"
                          ]
-SNARE:
+snare:
 stack(
   s("sd").struct(pick(snare_structures, SNARE_BEAT_IX))
   .bank("RolandTR909")
@@ -252,7 +252,7 @@ stack(
 //
 // Hihat
 //
-HIHAT:
+hihat:
   stack(
   // -- Hihat
   stack(
@@ -273,7 +273,7 @@ HIHAT:
 //
 // CLAP
 //
-CLAP:
+clap:
 stack(
   s("clap").struct("[x ~ ~ ~]")
   .distort(5)
@@ -284,7 +284,7 @@ stack(
 //
 // Hit that Bass
 //
-DEEPBASS:
+deepbass:
 stack(
   note(pick(bass_structures, KICK_BASS_BEAT_IX))
 
@@ -307,7 +307,7 @@ stack(
 //
 // Melody
 //
-MELODY: 
+melody: 
 stack(
   n(
     irand(16)
@@ -335,7 +335,7 @@ stack(
 //
 // Sine
 //
-SINE:
+sine:
 stack(
   n("24")
       .scale(bg_key)
@@ -349,7 +349,7 @@ stack(
 //
 // Fog Horn
 //
-FOGHORN:
+foghorn:
 stack(
     s("supersaw")
     .detune(4)
@@ -365,7 +365,7 @@ stack(
 //
 // Infinite Riser
 //
-INFINITE_RISER:
+infinite_riser:
 stack(
   s("pulse")
     .orbit(4)
@@ -380,7 +380,7 @@ stack(
 //
 // Arpeggio
 //
-ARPEGGIO:
+arpeggio:
 stack(
   //n("[1 3 5 7] [2 4 6 8] [4 6 8 10]")
   n("[1 3 5 7] [2 4 6 8]")
@@ -396,7 +396,7 @@ stack(
 //
 // Machines
 //
-MACHINES:
+machines:
 stack(
   // A fast, repetitive rhythm with a glitch
   s("bd hh sn hh!8")
@@ -420,7 +420,7 @@ stack(
 .degradeBy(machines_en)
 // .gain(machines_en * mouseX.range(0, 1.0))
 
-DARK_DRONE:
+dark_drone:
 stack(
   n(0)
     .scale(bg_key)
@@ -432,7 +432,7 @@ stack(
 )
 .degradeBy(dark_drone_en)
 
-DARK_RANDOM:
+dark_random:
 stack(
   n(
     irand(8)
@@ -450,7 +450,7 @@ stack(
 .degradeBy(dark_random_en)
 .loop(2)
 
-DARK_PULSE:
+dark_pulse:
 stack(
   n("<0 2 4 6 5>").s("pulse").rel(0.1)
     .lpf(
@@ -464,7 +464,7 @@ stack(
 .degradeBy(dark_pulse_en)
 // ._scope()
 
-DARK_THINGIE:
+dark_thingie:
 stack(
   s("supersaw").lpf("<1000 800 600 400 200>")
     .detune(0.5)
@@ -476,7 +476,7 @@ stack(
 .degradeBy(dark_thingie_en)
 // ._scope()
 
-DRONE01:
+drone01:
 // A long, resonant drone
 s("supersaw")
   // Sets a long release time in seconds
@@ -486,7 +486,7 @@ s("supersaw")
 .degradeBy(drone01_en)
 // .gain(mouseX.range(0, .6))
 
-ROBOT:
+robot:
 stack(
     // A short FM sound for the initial attack and high-frequency content
     s("sine")
@@ -506,7 +506,7 @@ stack(
 //
 // In the forge
 //
-HAMMER_ANVIL:
+hammer_anvil:
 s("anvil:00").struct("[x ~ ~ ~]").rev()
 // s("anvil:00").struct("[~ x x x]")
 // .sometimesBy(.25, ply(2))
@@ -515,14 +515,14 @@ s("anvil:00").struct("[x ~ ~ ~]").rev()
 .loop(1)
 .room(1.5)
 
-HAMMERx2_ANVIL:
+hammerx2_anvil:
 s("anvil:01").fit()
 .gain(2)
 .loop(1)
 .slow(2)
 .degradeBy(anvilx2_en)
 
-METAL_GRINDER:
+metal_grinder:
 s("metalgrinder:00").struct("[~ x x x]")
 .loop(1)
 .distort(6)
@@ -532,7 +532,7 @@ s("metalgrinder:00").struct("[~ x x x]")
 .lpf(5000)
 .room(1.5)
 
-METAL_GRINDER_FULL:
+metal_grinder_full:
 s("metalgrinder:00")
 .gain(0.02)
 .postgain(.02)
@@ -542,7 +542,7 @@ s("metalgrinder:00")
 .lpf(5000)
 .room(1.5).roomsize(5)
 
-SHACKLES:
+shackles:
 s("chains:00")
 // .gain(3)
 // .room(1.2)
@@ -555,7 +555,7 @@ s("chains:00")
 //
 // INTO THE MINES
 //
-_TRAIN_BRAKES:
+_train_brakes:
 stack(
   // 1. The metallic screech and grinding wheels (Noise Source)
   s("noise")
@@ -584,7 +584,7 @@ stack(
 //
 // Some electric sounds
 //
-TELEGRAPH_SOS:
+telegraph_sos:
 note("[[80 80] [80 ~] ~ 80] [80 80 ~ [80 80]] [[80 ~] ~ ~ ~]")
   .s("triangle")
   .scale(bg_key)
@@ -598,7 +598,7 @@ note("[[80 80] [80 ~] ~ 80] [80 80 ~ [80 80]] [[80 ~] ~ ~ ~]")
 //
 // Reversed reverb
 //
-REVERSED_REVERB:
+reversed_reverb:
 stack(
 // Creates a long, spacious clap sound
   s("clap").room(10).roomsize(10)
@@ -611,7 +611,7 @@ stack(
 .distort(1)
 .slow(8)
 
-REVERSED_REVERB:
+reversed_reverb:
 s("reversedclap:00")
 .degradeBy(sample_reversed_reverb_en)
 .slow(4)
@@ -622,7 +622,7 @@ s("reversedclap:00")
 // Atmospheric effects
 //
 // A thunderclap with a long, rumbling decay
-THUNDER01:
+thunder01:
 stack(
   // The initial crack of the thunder
   s("noise").gain(1.2).rel(0.1),
